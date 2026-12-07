@@ -3,15 +3,15 @@
 # O vhost HTTPS só entra depois que o certificado existe.
 set -eu
 
-EDGE_LIVE=/opt/agateo/waha/nginx/live
+EDGE_LIVE=/opt/agateo/edge/nginx/live
 SRC="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)/nginx"
 
 cp "$SRC/mcp-lab.conf" "$EDGE_LIVE/mcp-lab.conf"
-if docker exec waha-nginx test -f /etc/letsencrypt/live/mcp-lab/fullchain.pem; then
+if docker exec edge-nginx test -f /etc/letsencrypt/live/mcp-lab/fullchain.pem; then
   cp "$SRC/mcp-lab.ssl.conf" "$EDGE_LIVE/mcp-lab.ssl.conf"
 else
   rm -f "$EDGE_LIVE/mcp-lab.ssl.conf"
 fi
 
-docker exec waha-nginx nginx -t
-docker exec waha-nginx nginx -s reload
+docker exec edge-nginx nginx -t
+docker exec edge-nginx nginx -s reload

@@ -79,9 +79,9 @@ cliente ──► POST /mcp com Bearer → host valida emissor, assinatura (JWKS
 Detalhes nos ADRs 0008 (proteções) e 0009 (deploy), e a operação em `docs/deploy.md`.
 
 ```
-waha-nginx (80/443, borda compartilhada da VPS)
-  ├─ mcp.agateo.com.br  → mcp-lab-api:8080   (rede waha)
-  └─ auth.agateo.com.br → mcp-lab-auth:80    (rede waha)
+edge-nginx (80/443, borda compartilhada da VPS)
+  ├─ mcp.agateo.com.br  → mcp-lab-api:8080   (rede edge)
+  └─ auth.agateo.com.br → mcp-lab-auth:80    (rede edge)
 mcp-lab-api ── rede mcplab ──► mcp-lab-postgres (sem porta no host)
 ```
 

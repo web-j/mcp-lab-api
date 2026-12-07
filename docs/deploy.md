@@ -38,7 +38,7 @@ Environment `production` (só a `main`):
 /opt/agateo/mcp-lab/
   docker-compose.yml   mcp-lab-postgres, mcp-lab-api, mcp-lab-auth
   .env                 gerado pela esteira (modo 600)
-  nginx/               vhosts copiados para /opt/agateo/waha/nginx/live por scripts/sync-edge.sh
+  nginx/               vhosts copiados para /opt/agateo/edge/nginx/live por scripts/sync-edge.sh
   scripts/             deploy.sh, init-tls.sh, sync-edge.sh
 ```
 
