@@ -18,7 +18,7 @@ sh scripts/sync-edge.sh
 
 # Espera o host responder pela rede interna antes de declarar sucesso.
 for i in $(seq 1 30); do
-  if docker run --rm --network waha curlimages/curl:8.11.1 -sf http://mcp-lab-api:8080/health >/dev/null 2>&1; then
+  if docker run --rm --network edge curlimages/curl:8.11.1 -sf http://mcp-lab-api:8080/health >/dev/null 2>&1; then
     echo "mcp-lab-api saudável"
     exit 0
   fi

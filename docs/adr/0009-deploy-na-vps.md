@@ -18,5 +18,5 @@ O lab precisa estar público em `mcp.agateo.com.br`, separado do resto da VPS (A
 ## Consequências
 
 - O deploy usa a tag do SHA, então dá para voltar uma versão rodando `scripts/deploy.sh <sha-anterior>` na VPS.
-- O nginx de borda ainda mora em `/opt/agateo/waha`; quando ele for movido para um stack próprio, só mudam os caminhos no `sync-edge.sh` e no `init-tls.sh`.
+- Atualização de 2026-12-07: o nginx de borda saiu de `/opt/agateo/waha` e foi para um stack próprio, `/opt/agateo/edge` (container `edge-nginx`, rede `edge`). O WAHA foi removido da VPS.
 - O Postgres não tem backup automático ainda.
